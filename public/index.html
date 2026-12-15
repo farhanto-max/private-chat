@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Private Room</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div id="auth" class="hidden">
+  <form class="card" id="authForm">
+    <h1>🔒 Private Room</h1>
+    <p id="authSub">Invite only. Log in to continue.</p>
+    <input id="username" name="username" placeholder="Username" autocomplete="username" required maxlength="20">
+    <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <input id="code" name="code" placeholder="Invite code" class="hidden" autocomplete="off">
+    <div id="err"></div>
+    <button class="btn" id="authBtn" type="submit">Log in</button>
+    <button class="link" id="toggle" type="button">First time? Create an account</button>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <aside id="side">
+    <div class="side-head"><h2>🔒 Private Room</h2><button class="icon" id="btnSettings" title="Settings">⚙️</button></div>
+    <div class="side-actions">
+      <button class="btn" id="btnNewChat">＋ New chat</button>
+      <button class="btn ghost" id="btnNewGroup">👥 New group</button>
+    </div>
+    <div id="convList"></div>
+    <div class="me"><span id="meName"></span><button id="logout">Log out</button></div>
+  </aside>
+
+  <main id="main">
+    <div id="empty">Pick a chat or start a new one</div>
+    <section id="chat" class="hidden">
+      <header id="chatHead">
+        <button class="icon" id="back" title="Back">←</button>
+        <div class="avatar" id="chatAvatar"></div>
+        <div class="t"><div id="chatTitle"></div><div id="chatSub"></div></div>
+        <button class="icon" id="btnVoice" title="Voice call">📞</button>
+        <button class="icon" id="btnVideo" title="Video call">🎥</button>
+        <button class="icon" id="btnPin" title="Pin chat">📌</button>
+        <button class="icon" id="btnTheme" title="Chat theme">🎨</button>
+        <button class="icon" id="btnInfo" title="Details">ⓘ</button>
+      </header>
+      <div id="status" class="hidden">Reconnecting…</div>
+      <div id="log"></div>
+      <div id="replyBar" class="hidden"><div class="tx" id="replyTx"></div><button class="icon" id="replyX" title="Cancel">✕</button></div>
+      <form id="composer" autocomplete="off">
+        <button type="button" class="icon" id="btnAttach" title="Photo or video">📷</button>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/quicktime" class="hidden">
+        <button type="button" class="icon" id="btnPoll" title="Create poll">📊</button>
+        <button type="button" class="icon" id="btnFx" title="Message effect">✨</button>
+        <input class="field" id="text" placeholder="Message…" maxlength="2000">
+        <div id="recBar" class="hidden"><i></i><span id="recTime">0:00</span><span style="flex:1"></span><button type="button" class="btn ghost" id="recCancel">Cancel</button></div>
+        <button type="button" class="icon" id="btnMic" title="Voice message">🎤</button>
+        <button class="btn" id="btnSend" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="hidden"><div class="mcard" id="mcard"></div></div>
+
+<div id="call" class="hidden">
+  <video id="remoteVid" autoplay playsinline></video>
+  <video id="localVid" autoplay playsinline muted></video>
+  <div id="callInfo"><div class="avatar" id="callAvatar"></div><h2 id="callName" style="margin:0"></h2><div id="callState" style="color:#bbb"></div></div>
+  <div id="callCtl">
+    <button id="callMute" title="Mute">🎙️</button>
+    <button id="callCam" title="Camera">📷</button>
+    <button id="callEnd" class="end" title="Hang up">📞</button>
+  </div>
+</div>
+<div id="ring" class="hidden"><div><b id="ringName"></b><div id="ringKind" style="font-size:13px;color:var(--mute)"></div></div><button class="btn ok" id="ringYes">Accept</button><button class="btn danger" id="ringNo">Decline</button></div>
+
+<div id="fx"></div>
+<div id="toast" class="hidden"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "private-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A private invite-only chat room for friends",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "ws": "^8.18.0" }
+}
